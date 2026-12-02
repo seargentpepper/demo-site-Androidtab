@@ -10,6 +10,17 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'fix-aistudio-asset-paths',
+        transform(code, id) {
+          if (id.endsWith('.tsx') || id.endsWith('.ts') || id.endsWith('.jsx') || id.endsWith('.js')) {
+            return code
+              .replaceAll('"/assets/aistudio/', '"/demo-site-Androidtab/assets/aistudio/')
+              .replaceAll("'/assets/aistudio/", "'/demo-site-Androidtab/assets/aistudio/")
+              .replaceAll('`/assets/aistudio/', '`/demo-site-Androidtab/assets/aistudio/');
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
